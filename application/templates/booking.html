@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}
+SmartBooking | Book a Workspace
+{% endblock %}
+
+{% block content %}
+
+<section class="booking-section">
+
+    <div class="section-heading">
+
+        <h1>Book your workspace</h1>
+
+        <p>
+            Choose your space and plan your next
+            productive day.
+        </p>
+
+    </div>
+
+    <div class="booking-container">
+
+        <form id="booking-form"
+              class="booking-form"
+              action="{{ url_for('book') }}"
+              method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-group">
+
+                <label for="workspace">Workspace type</label>
+
+                <select id="workspace"
+                        name="workspace"
+                        required>
+
+                    {% for key, workspace in workspaces.items() %}
+
+                    <option value="{{ key }}"
+                        data-price="{{ workspace.price }}"
+                        data-capacity="{{ workspace.capacity }}"
+                        {% if key == selected_workspace %}
+                            selected
+                        {% endif %}>
+
+                        {{ workspace.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="date">Booking date</label>
+
+                <input type="date"
+                       id="date"
+                       name="date"
+                       min="{{ today }}"
+                       value="{{ today }}"
+                       required>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="start_hour">Start time</label>
+
+                    <select id="start_hour"
+                            name="start_hour"
+                            required>
+
+                        {% for hour in range(
+                            opening_hour, closing_hour) %}
+
+                        <option value="{{ hour }}">
+                            {{ "%02d"|format(hour) }}:00
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="duration">Duration</label>
+
+                    <select id="duration"
+                            name="duration"
+                            required>
+
+                        {% for hour in range(
+                            1, closing_hour - opening_hour + 1) %}
+
+                        <option value="{{ hour }}">
+                            {{ hour }} hour(s)
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="customer_name">Full name</label>
+
+                <input type="text"
+                       id="customer_name"
+                       name="customer_name"
+                       placeholder="Enter your full name"
+                       maxlength="100"
+                       autocomplete="name"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="customer_email">Email address</label>
+
+                <input type="email"
+                       id="customer_email"
+                       name="customer_email"
+                       placeholder="name@example.com"
+                       maxlength="254"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+
+            <div id="availability-message"
+                 class="availability-message"
+                 aria-live="polite">
+
+                Select your booking details.
+
+            </div>
+
+
+            <button type="submit"
+                    id="booking-button"
+                    class="btn btn-primary"
+                    disabled>
+
+                Confirm reservation
+
+            </button>
+
+        </form>
+
+
+        <!-- Booking summary -->
+
+        <aside class="booking-summary">
+
+            <h2>Booking summary</h2>
+
+            <img id="summary-image"
+                 class="summary-image"
+                 src="{{ url_for('static',
+                     filename='images/' ~
+                     selected_workspace ~ '.jpg') }}"
+                 alt="Selected workspace">
+
+            <div class="summary-row">
+
+                <span>Workspace</span>
+
+                <strong id="summary-workspace">—</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Capacity</span>
+
+                <strong id="summary-capacity">—</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Date</span>
+
+                <strong id="summary-date">—</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Time</span>
+
+                <strong id="summary-time">—</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Hourly rate</span>
+
+                <strong id="summary-rate">—</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Duration</span>
+
+                <strong id="summary-duration">—</strong>
+
+            </div>
+
+            <div class="summary-total">
+
+                <span>Total price</span>
+
+                <strong id="summary-total">0 MAD</strong>
+
+            </div>
+
+            <p class="summary-note">
+                No online payment is required.
+            </p>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='booking.js') }}"
+        defer></script>
+
+{% endblock %}
+

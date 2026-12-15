@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}
+SmartBooking | Find Your Workspace
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero section -->
+
+<section class="hero"
+    style="background-image: linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ), url('{{ url_for('static',
+        filename='images/hero.jpg') }}');">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            WORK SMARTER. BOOK EASIER.
+        </span>
+
+        <h1>Find your perfect workspace.</h1>
+
+        <p>
+            Flexible workspaces designed for professionals,
+            teams and businesses.
+        </p>
+
+        <a href="#workspaces" class="btn btn-primary">
+            Explore our spaces
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Workspace catalog -->
+
+<section id="workspaces" class="workspace-section">
+
+    <div class="section-heading">
+
+        <h2>Choose your workspace</h2>
+
+        <p>
+            Find the right space for your next productive day.
+        </p>
+
+    </div>
+
+    <div class="workspace-grid">
+
+        {% for key, workspace in workspaces.items() %}
+
+        <article class="workspace-card">
+
+            <img
+                src="{{ url_for('static',
+                    filename='images/' ~ key ~ '.jpg') }}"
+                alt="{{ workspace.name }}"
+                loading="lazy">
+
+            <div class="workspace-content">
+
+                <h3>{{ workspace.name }}</h3>
+
+                <p>{{ workspace.description }}</p>
+
+                <div class="workspace-details">
+
+                    <span>
+                        Capacity: {{ workspace.capacity }}
+                    </span>
+
+                    <span>
+                        {{ workspace.units | length }} spaces
+                    </span>
+
+                </div>
+
+                <div class="workspace-price">
+
+                    <strong>{{ workspace.price }} MAD</strong>
+
+                    <span>/ hour</span>
+
+                </div>
+
+                <a class="btn btn-primary"
+                   href="{{ url_for('booking_page',
+                       workspace=key) }}">
+
+                    Book now
+
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Benefits section -->
+
+<section class="benefits-section">
+
+    <div class="section-heading">
+
+        <h2>Why choose SmartBooking?</h2>
+
+        <p>Everything you need for a productive day.</p>
+
+    </div>
+
+    <div class="benefits-grid">
+
+        <div class="benefit-card">
+            <h3>Flexible booking</h3>
+            <p>Reserve your workspace by the hour.</p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>High-speed Wi-Fi</h3>
+            <p>Stay connected throughout your workday.</p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>Modern facilities</h3>
+            <p>Comfortable and professional workspaces.</p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>Instant confirmation</h3>
+            <p>Receive your reservation reference instantly.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Call to action -->
+
+<section class="cta-section">
+
+    <h2>Ready for your next productive day?</h2>
+
+    <p>Book your workspace today.</p>
+
+    <a href="{{ url_for('booking_page') }}"
+       class="btn btn-primary">
+
+        Book a Space
+
+    </a>
+
+</section>
+
+{% endblock %}

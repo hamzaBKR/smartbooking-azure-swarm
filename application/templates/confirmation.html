@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}
+SmartBooking | Booking Confirmed
+{% endblock %}
+
+{% block content %}
+
+<section class="confirmation-section">
+
+    <div class="confirmation-card">
+
+        <div class="confirmation-header">
+
+            <div class="success-icon">&#10003;</div>
+
+            <h1>Booking confirmed!</h1>
+
+            <p>
+                Your workspace has been successfully reserved.
+            </p>
+
+            <span class="status-badge">
+                {{ booking.status | capitalize }}
+            </span>
+
+        </div>
+
+
+        <!-- Booking reference -->
+
+        <div class="booking-reference">
+
+            <span>Booking reference</span>
+
+            <strong>{{ booking.reference }}</strong>
+
+            <p>Please keep this reference for your records.</p>
+
+        </div>
+
+
+        <!-- Workspace information -->
+
+        <div class="confirmation-workspace">
+
+            <img
+                src="{{ url_for('static',
+                    filename='images/' ~
+                    booking.workspace_type ~ '.jpg') }}"
+                alt="{{ booking.workspace_name }}">
+
+            <div>
+
+                <h2>{{ booking.workspace_name }}</h2>
+
+                <p>Unit: {{ booking.unit }}</p>
+
+                <p>{{ booking.date }}</p>
+
+                <p>
+                    {{ "%02d"|format(booking.start_hour) }}:00
+                    -
+                    {{ "%02d"|format(booking.end_hour) }}:00
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Customer and reservation details -->
+
+        <div class="confirmation-details">
+
+            <div class="summary-row">
+
+                <span>Customer</span>
+
+                <strong>{{ booking.customer_name }}</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Email</span>
+
+                <strong>{{ booking.customer_email }}</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Duration</span>
+
+                <strong>{{ booking.duration }} hour(s)</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Hourly rate</span>
+
+                <strong>
+                    {{ booking.total_price // booking.duration }}
+                    MAD
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Payment</span>
+
+                <strong>On site</strong>
+
+            </div>
+
+            <div class="summary-total">
+
+                <span>Total price</span>
+
+                <strong>{{ booking.total_price }} MAD</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Additional information -->
+
+        <div class="confirmation-note">
+
+            <p>
+                Please arrive a few minutes before
+                your scheduled booking.
+            </p>
+
+            <p>
+                Present your booking reference upon arrival.
+            </p>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <div class="confirmation-actions">
+
+            <a href="{{ url_for('home') }}"
+               class="btn btn-primary">
+
+                Back to home
+
+            </a>
+
+            <a href="{{ url_for('booking_page') }}"
+               class="btn btn-secondary">
+
+                Book another workspace
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

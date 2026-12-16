@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}
+SmartBooking | Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="dashboard-heading">
+
+        <div>
+            <span class="eyebrow">ADMINISTRATION</span>
+
+            <h1>Admin dashboard</h1>
+
+            <p>Monitor and manage workspace reservations.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-secondary">
+            Refresh dashboard
+        </a>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <article class="stat-card">
+
+            <span>Total reservations</span>
+
+            <strong>{{ total_bookings }}</strong>
+
+            <p>All registered bookings</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>Total booking value</span>
+
+            <strong>{{ total_revenue }} MAD</strong>
+
+            <p>Value of reservations</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>Reserved hours</span>
+
+            <strong>{{ total_hours }} h</strong>
+
+            <p>Total booked workspace hours</p>
+
+        </article>
+
+        <article class="stat-card">
+
+            <span>Today's reservations</span>
+
+            <strong>{{ today_bookings }}</strong>
+
+            <p>Bookings scheduled for today</p>
+
+        </article>
+
+    </div>
+
+
+    <!-- Reservations table -->
+
+    <div class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <h2>Reservations</h2>
+
+            <span>{{ total_bookings }} record(s)</span>
+
+        </div>
+
+        {% if bookings %}
+
+        <div class="table-wrapper">
+
+            <table class="reservations-table">
+
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Customer</th>
+                        <th>Workspace</th>
+                        <th>Unit</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Duration</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+
+                        <td>
+                            <span class="reference-text">
+                                {{ booking.reference }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ booking.customer_name }}
+                            </strong>
+
+                            <small>
+                                {{ booking.customer_email }}
+                            </small>
+                        </td>
+
+                        <td>{{ booking.workspace_name }}</td>
+
+                        <td>{{ booking.unit }}</td>
+
+                        <td>{{ booking.date }}</td>
+
+                        <td>
+                            {{ "%02d"|format(booking.start_hour) }}:00
+                            -
+                            {{ "%02d"|format(booking.end_hour) }}:00
+                        </td>
+
+                        <td>{{ booking.duration }} h</td>
+
+                        <td>{{ booking.total_price }} MAD</td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ booking.status | capitalize }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h3>No reservations yet</h3>
+
+            <p>
+                New reservations will appear here
+                once customers book a workspace.
+            </p>
+
+            <a href="{{ url_for('booking_page') }}"
+               class="btn btn-primary">
+                Create a reservation
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Application information -->
+
+    <div class="dashboard-info">
+
+        <span>SmartBooking Administration</span>
+
+        <span>Application version: {{ version }}</span>
+
+    </div>
+
+</section>
+
+{% endblock %}

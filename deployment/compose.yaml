@@ -1,0 +1,136 @@
+services:
+  redis:
+    image: redis:alpine
+
+    deploy:
+      replicas: 1
+
+    restart: unless-stopped
+
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        password="$$(tr -d '\r\n' < /run/secrets/redis_password)"
+        test -n "$$password"
+        printf 'appendonly yes\ndir /data\nrequirepass %s\n' \
+          "$$password" > /tmp/redis.conf
+        chown redis:redis /tmp/redis.conf
+        exec docker-entrypoint.sh redis-server /tmp/redis.conf
+
+    networks:
+      - backend-network
+
+    volumes:
+      - redis-data:/data
+
+    secrets:
+      - redis_password
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          password="$$(tr -d '\r\n' < /run/secrets/redis_password)" &&
+          test -n "$$password" &&
+          REDISCLI_AUTH="$$password" redis-cli ping | grep -qx PONG
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  web:
+    image: smartbooking:v1.0-patched
+
+    deploy:
+      replicas: 3
+
+    restart: unless-stopped
+
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      APP_VERSION: "v1.0"
+      ADMIN_USERNAME: admin
+      COOKIE_SECURE: "false"
+
+    networks:
+      - backend-network
+      - frontend-network
+
+    secrets:
+      - redis_password
+      - admin_password
+      - flask_secret_key
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  nginx:
+    image: nginx:1.28-alpine
+
+    deploy:
+      replicas: 1
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:9000:80"
+
+    networks:
+      - frontend-network
+
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+
+    depends_on:
+      web:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1/health
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  backend-network:
+    driver: bridge
+    internal: true
+
+  frontend-network:
+    driver: bridge
+    internal: false
+
+volumes:
+  redis-data:
+
+secrets:
+  redis_password:
+    file: ../secrets/redis_password
+
+  admin_password:
+    file: ../secrets/admin_password
+
+  flask_secret_key:
+    file: ../secrets/flask_secret_key

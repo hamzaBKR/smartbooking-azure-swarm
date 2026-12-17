@@ -1,0 +1,94 @@
+﻿docker :     i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli
+Au caractère Ligne:1 : 1
++ docker scout cves --only-severity critical,high redis:alpine 2>&1 | O ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    i New versi...ocker/scout-cli:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    v SBOM of image already cached, 31 packages indexed
+    x Detected 2 vulnerable packages with a total of 10 vulnerabilities
+
+
+## Overview
+
+                   Ôöé       Analyzed Image        
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+ Target            Ôöé  redis:alpine               
+   digest          Ôöé  5af80107c1ee               
+   platform        Ôöé linux/amd64                 
+   vulnerabilities Ôöé    0C    10H     0M     0L  
+   size            Ôöé 43 MB                       
+   packages        Ôöé 31                          
+
+
+## Packages and Vulnerabilities
+
+   0C     9H     0M     0L  openssl 3.5.9-r0
+pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.23
+
+    x HIGH CVE-2026-95691
+      https://scout.docker.com/v/CVE-2026-95691?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.9-r1
+      Affected range : <3.5.9-r1 
+      Fixed version  : 3.5.9-r1  
+    
+    x HIGH CVE-2026-107493
+      https://scout.docker.com/v/CVE-2026-107493?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.10-r0
+      Affected range : <3.5.10-r0 
+      Fixed version  : 3.5.10-r0  
+    
+    x HIGH CVE-2026-95692
+      https://scout.docker.com/v/CVE-2026-95692?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.9-r1
+      Affected range : <3.5.9-r1 
+      Fixed version  : 3.5.9-r1  
+    
+    x HIGH CVE-2026-88823
+      https://scout.docker.com/v/CVE-2026-88823?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.9-r1
+      Affected range : <3.5.9-r1 
+      Fixed version  : 3.5.9-r1  
+    
+    x HIGH CVE-2026-84786
+      https://scout.docker.com/v/CVE-2026-84786?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.10-r0
+      Affected range : <3.5.10-r0 
+      Fixed version  : 3.5.10-r0  
+    
+    x HIGH CVE-2026-124709
+      https://scout.docker.com/v/CVE-2026-124709?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.10-r0
+      Affected range : <3.5.10-r0 
+      Fixed version  : 3.5.10-r0  
+    
+    x HIGH CVE-2026-121482
+      https://scout.docker.com/v/CVE-2026-121482?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.10-r0
+      Affected range : <3.5.10-r0 
+      Fixed version  : 3.5.10-r0  
+    
+    x HIGH CVE-2026-107496
+      https://scout.docker.com/v/CVE-2026-107496?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.9-r1
+      Affected range : <3.5.9-r1 
+      Fixed version  : 3.5.9-r1  
+    
+    x HIGH CVE-2026-107494
+      https://scout.docker.com/v/CVE-2026-107494?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C3.5.10-r0
+      Affected range : <3.5.10-r0 
+      Fixed version  : 3.5.10-r0  
+    
+
+   0C     1H     0M     0L  busybox 1.37.0-r30
+pkg:apk/alpine/busybox@1.37.0-r30?os_name=alpine&os_version=3.23
+
+    x HIGH CVE-2026-140044
+      https://scout.docker.com/v/CVE-2026-140044?s=alpine&n=busybox&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C1.37.0-r31
+      Affected range : <1.37.0-r31 
+      Fixed version  : 1.37.0-r31  
+    
+
+
+10 vulnerabilities found in 2 packages
+  CRITICAL  0  
+  HIGH      10 
+  MEDIUM    0  
+  LOW       0  
+
+
+What's next:
+    View base image update recommendations ÔåÆ docker scout recommendations redis:alpine
+

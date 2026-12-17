@@ -1,0 +1,57 @@
+﻿docker :     i New version 1.30.0 available (installed version is 1.28.0) at 
+https://github.com/docker/scout-cli
+Au caractère Ligne:1 : 1
++ docker scout cves --only-severity critical,high local://smartbooking- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    i New versi...ocker/scout-cli:String) [],  
+   RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    v SBOM of image already cached, 26 packages indexed
+    x Detected 2 vulnerable packages with a total of 2 vulnerabilities
+
+
+What's next:
+    View base image update recommendations ÔåÆ docker scout recommendations 
+local://smartbooking-nginx:v1.0-patched
+
+
+## Overview
+
+                   Ôöé              Analyzed Image               
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+ Target            Ôöé  local://smartbooking-nginx:v1.0-patched  
+   digest          Ôöé  541295c92fa3                             
+   platform        Ôöé linux/amd64                               
+   vulnerabilities Ôöé    0C     2H     0M     0L                
+   size            Ôöé 8.8 MB                                    
+   packages        Ôöé 26                                        
+
+
+## Packages and Vulnerabilities
+
+   0C     1H     0M     0L  musl 1.2.6-r3
+pkg:apk/alpine/musl@1.2.6-r3?os_name=alpine&os_version=3.24
+
+    x HIGH CVE-2026-107891
+      https://scout.docker.com/v/CVE-2026-107891?s=alpine&n=musl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C1.2.6-r6
+      Affected range : <1.2.6-r6 
+      Fixed version  : 1.2.6-r6  
+    
+
+   0C     1H     0M     0L  busybox 1.37.0-r34
+pkg:apk/alpine/busybox@1.37.0-r34?os_name=alpine&os_version=3.24
+
+    x HIGH CVE-2026-140044
+      https://scout.docker.com/v/CVE-2026-140044?s=alpine&n=busybox&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C1.38.0-r9
+      Affected range : <1.38.0-r9 
+      Fixed version  : 1.38.0-r9  
+    
+
+
+2 vulnerabilities found in 2 packages
+  CRITICAL  0 
+  HIGH      2 
+  MEDIUM    0 
+  LOW       0 
+

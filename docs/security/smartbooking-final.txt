@@ -1,0 +1,55 @@
+﻿docker :     i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli
+Au caractère Ligne:1 : 1
++ docker scout cves --only-severity critical,high smartbooking:v1.0-pat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    i New versi...ocker/scout-cli:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    v SBOM of image already cached, 139 packages indexed
+    x Detected 1 vulnerable package with 3 vulnerabilities
+
+
+## Overview
+
+                   Ôöé       Analyzed Image        
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+ Target            Ôöé  smartbooking:v1.0-patched  
+   digest          Ôöé  d0e7f19ea70a               
+   platform        Ôöé linux/amd64                 
+   vulnerabilities Ôöé    2C     1H     0M     0L  
+   size            Ôöé 58 MB                       
+   packages        Ôöé 139                         
+
+
+## Packages and Vulnerabilities
+
+   2C     1H     0M     0L  perl 5.40.1-6+deb13u1
+pkg:deb/debian/perl@5.40.1-6%2Bdeb13u1?os_distro=trixie&os_name=debian&os_version=13
+
+    x CRITICAL CVE-2026-151128
+      https://scout.docker.com/v/CVE-2026-151128?s=debian&n=perl&ns=debian&t=deb&osn=debian&osv=13&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+    x CRITICAL CVE-2026-151129
+      https://scout.docker.com/v/CVE-2026-151129?s=debian&n=perl&ns=debian&t=deb&osn=debian&osv=13&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+    x HIGH CVE-2026-148636
+      https://scout.docker.com/v/CVE-2026-148636?s=debian&n=perl&ns=debian&t=deb&osn=debian&osv=13&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+
+
+3 vulnerabilities found in 1 package
+  CRITICAL  2 
+  HIGH      1 
+  MEDIUM    0 
+  LOW       0 
+
+
+What's next:
+    View base image update recommendations ÔåÆ docker scout recommendations smartbooking:v1.0-patched
+

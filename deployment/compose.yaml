@@ -1,11 +1,32 @@
 services:
   redis:
-    image: redis:alpine
+    image: smartbooking-redis:v1.0-patched
 
     deploy:
       replicas: 1
 
     restart: unless-stopped
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
 
     command:
       - sh
@@ -41,12 +62,29 @@ services:
       start_period: 5s
 
   web:
-    image: smartbooking:v1.0-patched
+    image: smartbooking:v1.0-alpine
 
     deploy:
       replicas: 3
 
     restart: unless-stopped
+
+    user: "1000:1000"
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
 
     environment:
       REDIS_HOST: redis
@@ -80,15 +118,39 @@ services:
       start_period: 10s
 
   nginx:
-    image: nginx:1.28-alpine
+    image: smartbooking-nginx:v1.0-patched
 
     deploy:
       replicas: 1
 
     restart: unless-stopped
 
+    user: "101:101"
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+
+    entrypoint:
+      - nginx
+
+    command:
+      - "-g"
+      - "daemon off;"
+
     ports:
-      - "127.0.0.1:9000:80"
+      - "127.0.0.1:9000:8080"
 
     networks:
       - frontend-network
@@ -107,7 +169,7 @@ services:
         - -q
         - -O
         - /dev/null
-        - http://127.0.0.1/health
+        - http://127.0.0.1:8080/health
       interval: 15s
       timeout: 5s
       retries: 3

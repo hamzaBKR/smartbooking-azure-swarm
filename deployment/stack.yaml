@@ -1,0 +1,275 @@
+
+version: "3.8"
+
+services:
+
+  redis:
+    image: hamzabaker/smartbooking-redis:v1.0
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        password="$$(tr -d '\r\n' < /run/secrets/redis_password)"
+        test -n "$$password"
+        printf 'appendonly yes\ndir /data\nrequirepass %s\n' \
+          "$$password" > /tmp/redis.conf
+        chown redis:redis /tmp/redis.conf
+        exec docker-entrypoint.sh redis-server /tmp/redis.conf
+
+    networks:
+      - backend-network
+
+    volumes:
+      - redis-data:/data
+
+    secrets:
+      - redis_password
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          password="$$(tr -d '\r\n' < /run/secrets/redis_password)" &&
+          test -n "$$password" &&
+          REDISCLI_AUTH="$$password" redis-cli ping | grep -qx PONG
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    deploy:
+      replicas: 1
+
+      placement:
+        constraints:
+          - node.labels.storage == redis
+
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          cpus: "0.10"
+          memory: 64M
+
+      restart_policy:
+        condition: any
+        delay: 5s
+
+      update_config:
+        parallelism: 1
+        order: stop-first
+        failure_action: rollback
+
+  web:
+    image: hamzabaker/smartbooking-app:v1.0
+
+    user: "1000:1000"
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      APP_VERSION: "v1.0"
+      ADMIN_USERNAME: admin
+      COOKIE_SECURE: "false"
+
+    networks:
+      - frontend-network
+      - backend-network
+
+    secrets:
+      - source: redis_password
+        target: redis_password
+        uid: "1000"
+        gid: "1000"
+        mode: 0400
+
+      - source: admin_password
+        target: admin_password
+        uid: "1000"
+        gid: "1000"
+        mode: 0400
+
+      - source: flask_secret_key
+        target: flask_secret_key
+        uid: "1000"
+        gid: "1000"
+        mode: 0400
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+    deploy:
+      replicas: 3
+
+      endpoint_mode: vip
+
+      placement:
+        max_replicas_per_node: 1
+
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          cpus: "0.10"
+          memory: 64M
+
+      restart_policy:
+        condition: any
+        delay: 5s
+
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: stop-first
+        monitor: 60s
+        failure_action: rollback
+
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+
+  nginx:
+    image: hamzabaker/smartbooking-nginx:v1.0
+
+    user: "101:101"
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+
+    entrypoint:
+      - nginx
+
+    command:
+      - "-g"
+      - "daemon off;"
+
+    ports:
+      - target: 8080
+        published: 9000
+        protocol: tcp
+        mode: ingress
+
+    networks:
+      - frontend-network
+
+    configs:
+      - source: nginx_config
+        target: /etc/nginx/nginx.conf
+        uid: "101"
+        gid: "101"
+        mode: 0444
+
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - "http://127.0.0.1:8080/health"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+    deploy:
+      replicas: 2
+
+      placement:
+        max_replicas_per_node: 1
+
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+        reservations:
+          cpus: "0.10"
+          memory: 32M
+
+      restart_policy:
+        condition: any
+        delay: 5s
+
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        monitor: 60s
+        failure_action: rollback
+
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+
+networks:
+
+  frontend-network:
+    driver: overlay
+
+  backend-network:
+    driver: overlay
+    internal: true
+    driver_opts:
+      encrypted: ""
+
+volumes:
+
+  redis-data:
+    driver: local
+
+secrets:
+
+  redis_password:
+    external: true
+
+  admin_password:
+    external: true
+
+  flask_secret_key:
+    external: true
+
+configs:
+
+  nginx_config:
+    file: ../nginx/nginx.conf

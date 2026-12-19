@@ -1,7 +1,7 @@
 variable "vm_size" {
-  description = "Size of the Docker virtual machine"
+  description = "Size of the Docker Swarm virtual machines"
   type        = string
-  default     = "Standard_B2s"
+  default     = "Standard_D2s_v3"
 }
 
 variable "admin_username" {
@@ -26,4 +26,9 @@ variable "docker_nodes" {
     docker-worker-1 = "10.10.1.5"
     docker-worker-2 = "10.10.1.6"
   }
+}
+
+variable "allowed_public_ip" {
+  description = "Authorized public IP address for SSH and web access"
+  type        = string
 }

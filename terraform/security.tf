@@ -12,7 +12,7 @@ resource "azurerm_network_security_rule" "allow_ssh" {
   protocol                    = "Tcp"
   source_port_range           = "*"
   destination_port_range      = "22"
-  source_address_prefix       = "41.250.49.77/32"
+  source_address_prefix       = var.allowed_public_ip
   destination_address_prefix  = "10.10.1.0/24"
   resource_group_name         = azurerm_resource_group.docker_lab.name
   network_security_group_name = azurerm_network_security_group.docker_nsg.name
@@ -87,7 +87,7 @@ resource "azurerm_network_security_rule" "allow_web" {
   protocol                    = "Tcp"
   source_port_range           = "*"
   destination_port_range      = "9000"
-  source_address_prefix       = "41.250.49.77/32"
+  source_address_prefix       = var.allowed_public_ip
   destination_address_prefix  = "10.10.1.0/24"
   resource_group_name         = azurerm_resource_group.docker_lab.name
   network_security_group_name = azurerm_network_security_group.docker_nsg.name

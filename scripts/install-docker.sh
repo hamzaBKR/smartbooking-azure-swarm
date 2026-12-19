@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 set -euo pipefail
@@ -62,7 +61,7 @@ cat > /etc/docker/daemon.json <<'EOF'
         "max-size": "10m",
         "max-file": "3"
     },
-    "live-restore": true
+    "live-restore": false
 }
 EOF
 
@@ -77,6 +76,16 @@ systemctl enable --now docker
 systemctl restart docker
 
 usermod -aG docker "$ADMIN_USER"
+
+if [[ "$EUID" -ne 0 ]]; then
+    echo "ERROR: Run this script as root or with sudo."
+    exit 1
+fi
+
+if ! id "$ADMIN_USER" >/dev/null 2>&1; then
+    echo "ERROR: User $ADMIN_USER does not exist."
+    exit 1
+fi
 
 # 8. Verify installation
 echo "[8/8] Verifying installation..."

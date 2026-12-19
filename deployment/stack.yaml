@@ -17,8 +17,13 @@ services:
       - SETGID
       - DAC_OVERRIDE
 
-    tmpfs:
-      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    volumes:
+      - redis-data:/data
+
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          size: 33554432
 
     command:
       - sh
@@ -34,9 +39,6 @@ services:
 
     networks:
       - backend-network
-
-    volumes:
-      - redis-data:/data
 
     secrets:
       - redis_password
@@ -87,8 +89,11 @@ services:
     cap_drop:
       - ALL
 
-    tmpfs:
-      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    volumes:
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          ize: 67108864
 
     environment:
       REDIS_HOST: redis
@@ -173,8 +178,11 @@ services:
     cap_drop:
       - ALL
 
-    tmpfs:
-      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    volumes:
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          size: 67108864
 
     entrypoint:
       - nginx
